@@ -73,16 +73,36 @@ h2 {
     max-width: 800px;
 }
 
+/* Hierarquia de botões no hero: coluna de largura uniforme */
 .hero-cta {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 12px;
+    width: 100%;
 }
 
 .hero-cta .btn-cta {
     width: 100%;
-    max-width: 360px;
+    max-width: 340px;
+    padding: 15px 24px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+/* Primário (ação principal): sólido dourado */
+.hero-cta .btn-primary {
+    background-color: var(--accent-gold);
+    color: #000;
+    box-shadow: 0 4px 14px rgba(241, 196, 15, 0.3);
+}
+
+/* Secundário: contorno dourado — não briga com o primário */
+.hero-cta .btn-secondary {
+    background-color: transparent;
+    color: var(--accent-gold);
+    border: 2px solid var(--accent-gold);
+    box-shadow: none;
 }
 
 .hero-text h1 {
@@ -101,18 +121,36 @@ h2 {
     margin-bottom: 30px;
 }
 
-/* SELO DE ATUALIZAÇÃO NO HERO */
-.hero-text .hero-badge {
-    display: inline-block;
-    font-size: 0.95rem;
-    font-weight: 600;
+/* Subtítulo do hero: frase única de proposta de valor */
+.hero-text .hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin: 0 auto;
     line-height: 1.5;
+}
+
+.hero-text .hero-subtitle strong {
     color: var(--accent-gold);
-    background-color: rgba(241, 196, 15, 0.08);
-    border: 1px solid rgba(241, 196, 15, 0.45);
-    border-radius: 30px;
-    padding: 9px 20px;
-    margin-bottom: 30px;
+}
+
+/* Bloco inferior do hero: CTAs + prova de autoridade */
+.hero-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Prova de autoridade em tópicos escaneáveis (antes: selo em cápsula longa) */
+.hero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 18px;
+    font-size: 0.9rem;
+    color: #c7d9cf;
+    margin-top: 6px;
 }
 
 .hero-banner {
@@ -873,6 +911,10 @@ footer nav a:not(:last-child)::after {
         font-size: 1.1rem;
     }
 
+    .hero-text .hero-subtitle {
+        font-size: 1.05rem;
+    }
+
     h2 {
         font-size: 1.6rem;
     }
@@ -885,5 +927,13 @@ footer nav a:not(:last-child)::after {
 
     .hero-text p {
         font-size: 1rem;
+    }
+
+    .hero-text .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-proof {
+        font-size: 0.85rem;
     }
 }
