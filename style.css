@@ -209,6 +209,58 @@ h2 {
     margin-top: 10px;
 }
 
+/* AGRUPADOR DAS DISCIPLINAS (acordeão — reaproveita o visual do FAQ) */
+.disc-accordion {
+    background-color: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+}
+
+.disc-accordion[open] {
+    border-color: var(--accent-gold);
+}
+
+.disc-accordion summary {
+    padding: 18px 22px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-white);
+}
+
+.disc-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.disc-accordion summary::after {
+    content: "+";
+    font-size: 1.4rem;
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+.disc-accordion[open] summary::after {
+    content: "−";
+}
+
+.disc-accordion summary small {
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-left: auto;
+    margin-right: 14px;
+}
+
+.disc-accordion .features-grid {
+    padding: 0 20px 20px;
+}
+
 .feature-card p:last-child {
     font-size: 0.95rem;
     color: #e0e0e0;
@@ -900,6 +952,55 @@ footer nav a:not(:last-child)::after {
 .copyright {
     font-size: 0.85rem;
     color: #727272;
+}
+
+/* HERO NO DESKTOP: texto/botões à esquerda, banner à direita */
+@media (min-width: 900px) {
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        grid-template-areas:
+            "top banner"
+            "bottom banner";
+        align-items: center;
+        gap: 20px 40px;
+    }
+
+    .hero-grid > .hero-text {
+        grid-area: top;
+        text-align: left;
+    }
+
+    .hero-grid > .hero-text .hero-subtitle {
+        margin: 0;
+        max-width: none;
+    }
+
+    .hero-banner {
+        grid-area: banner;
+    }
+
+    .hero-bottom {
+        grid-area: bottom;
+        align-items: flex-start;
+    }
+
+    /* Botões em coluna alinhada à esquerda, largura igual e sem quebra de
+       linha (o "row" não coube na coluna e quebrava o rótulo do 2º botão) */
+    .hero-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .hero-cta .btn-cta {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .hero-proof {
+        justify-content: flex-start;
+    }
 }
 
 @media (max-width: 768px) {
